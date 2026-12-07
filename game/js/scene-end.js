@@ -2,11 +2,11 @@
 "use strict";
 function routeCallback(ctx, state) {
   if (state.route === "fish") {
-    drawGull(ctx, 900, 300, 1.9, { carriesFishbone: true });
+    drawGull(ctx, 900, 300, 2.15, { carriesFishbone: true });
     ctx.fillStyle = "rgba(160,200,255,0.5)";
     for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(820 + i * 44, 566, 8, 4.6, 0.3, 0, 7); ctx.fill(); }
   } else if (state.route === "button") {
-    drawGull(ctx, 900, 300, 1.9, { wearsButton: true });
+    drawGull(ctx, 900, 300, 2.15, { wearsButton: true });
     ctx.fillStyle = "#fff3c4"; ctx.beginPath(); ctx.arc(916, 270, 4, 0, 7); ctx.fill();
     ctx.strokeStyle = "rgba(255,243,196,0.85)"; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.moveTo(916, 270); ctx.lineTo(960, 230); ctx.stroke();
@@ -38,23 +38,22 @@ function paintEndingScene(ctx, state) {
   }
   cottage(ctx, 60, 560);
   lanternPost(ctx, 520, 560);
-  drawBram(ctx, 300, 560, 1.75, { routeTag: bramRemembers(state), raisesLantern: true });
+  drawBram(ctx, 300, 560, 1.98, { routeTag: bramRemembers(state), raisesLantern: true });
   routeCallback(ctx, state);
-  drawNori(ctx, 430, 560, 2.15, {});
-  ctx.fillStyle = "rgba(8,12,28,0.88)"; ctx.fillRect(440, 56, 400, 52);
-  ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2; ctx.strokeRect(440, 56, 400, 52);
-  ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "center";
+  drawNori(ctx, 430, 560, 2.5, {});
+  paperPanel(ctx, 440, 56, 400, 52, 503);
+  ctx.fillStyle = "#3a2c10"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "center";
   ctx.fillText(state.ending === "safe" ? "SAFE WATER — SHE'S HOME" : "NEAR MISS — SHE SCRAPES BY", 640, 90);
   brushStrokes(ctx, 0, 0, 1280, 430, ["#3a5a9e", "#5a7ec2", "#7fa8d8"], 300, 73, 44);
   dustMotes(ctx, 1280, 560, 109); ditherOverlay(ctx, 1280, 720, 113);
   brushStrokes(ctx, 0, 430, 1280, 150, ["#2c5a9e", "#7fa8d8"], 110, 79, 60);
   fogBand(ctx, 1280, 396, 60, 0.14);
   foregroundPosts(ctx, 1280, 720);
-  ctx.fillStyle = "rgba(8,12,28,0.88)"; ctx.fillRect(880, 120, 360, 118);
-  ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2; ctx.strokeRect(880, 120, 360, 118);
-  ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "left";
+  atmosphericWash(ctx, 1280, 720, 1026, 190);
+  paperPanel(ctx, 880, 120, 360, 118, 509);
+  ctx.fillStyle = "#3a2c10"; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "left";
   ctx.fillText("Bram remembers:", 896, 150);
-  ctx.font = "19px sans-serif"; ctx.fillStyle = "#f4ecd2";
+  ctx.font = "19px sans-serif"; ctx.fillStyle = "#2b2110";
   ctx.fillText("• you " + (state.route === "fish" ? "fed the gull" : "traded with the gull"), 896, 180);
   ctx.fillText("• lamp: " + (state.lampChoice === "wick" ? "bright wick" : "steady oil"), 896, 206);
   ctx.fillText("• " + (state.tideRead && state.reefMarked ? "tide read, reef marked" : "sailed on hope"), 896, 232);

@@ -1,14 +1,23 @@
 // scene-lamp.js — the lamp room, physically different per key route
 "use strict";
 function prismLens(ctx, x, y, lit) {
-  ctx.fillStyle = "#2b3350"; ctx.fillRect(x - 46, y + 60, 92, 16);
-  const g = ctx.createRadialGradient(x, y, 6, x, y, 62);
-  g.addColorStop(0, lit ? "#fff3c4" : "#7d8fb5"); g.addColorStop(1, lit ? "#f2c14e" : "#3a4668");
+  const baseG = ctx.createLinearGradient(x - 46, 0, x + 46, 0); baseG.addColorStop(0, "#1c2440"); baseG.addColorStop(0.5, "#3a4668"); baseG.addColorStop(1, "#141c33");
+  ctx.fillStyle = baseG; ctx.fillRect(x - 46, y + 60, 92, 16);
+  ctx.fillStyle = "#c9a227"; ctx.beginPath(); ctx.arc(x - 36, y + 68, 2.6, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x + 36, y + 68, 2.6, 0, 7); ctx.fill();
+  const g = ctx.createRadialGradient(x - 14, y - 16, 6, x, y, 62);
+  g.addColorStop(0, lit ? "#fff8dc" : "#a8b8d4"); g.addColorStop(0.55, lit ? "#ffd76a" : "#7d8fb5"); g.addColorStop(1, lit ? "#d98f1c" : "#3a4668");
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 58, 0, 7); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(x, y, 58, 0, 7); ctx.clip();
+  valueMottle(ctx, x - 58, y - 58, 116, 116, lit ? ["#fff3c4", "#e8a83a"] : ["#c8d4ea", "#4a5a80"], 22, 487);
+  ctx.strokeStyle = "rgba(34,48,79,0.45)"; ctx.lineWidth = 2;
+  [-42, -21, 0, 21, 42].forEach(dx => { const hh = Math.sqrt(Math.max(0, 58 * 58 - dx * dx)) - 4; ctx.beginPath(); ctx.moveTo(x + dx, y - hh); ctx.lineTo(x + dx, y + hh); ctx.stroke(); });
+  [-30, 0, 30].forEach(dy => { ctx.beginPath(); ctx.ellipse(x, y + dy, 54, 12, 0, 0, 7); ctx.stroke(); });
+  ctx.fillStyle = "rgba(255,255,250,0.55)"; ctx.beginPath(); ctx.ellipse(x - 20, y - 26, 15, 8, -0.6, 0, 7); ctx.fill();
+  ctx.fillStyle = "rgba(20,28,52,0.22)"; ctx.beginPath(); ctx.ellipse(x + 26, y + 30, 22, 12, -0.5, 0, 7); ctx.fill();
+  ctx.restore();
   ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 58, 0, 7); ctx.stroke();
-  ctx.strokeStyle = "rgba(34,48,79,0.5)"; ctx.lineWidth = 2;
-  [-34, 0, 34].forEach(dx => { ctx.beginPath(); ctx.moveTo(x + dx, y - 50); ctx.lineTo(x + dx, y + 50); ctx.stroke(); });
-  if (lit) lightPool(ctx, x, y, 190, "rgba(255,214,106,0.5)");
+  ctx.strokeStyle = "rgba(255,244,200,0.8)"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, 58, -2.4, -1.2); ctx.stroke();
+  if (lit) { lightPool(ctx, x, y, 190, "rgba(255,214,106,0.5)"); lightCone(ctx, x, y + 40, 120, 70); }
 }
 function seaChart(ctx, state, x, y) {
   ctx.fillStyle = "#e8e2d2"; ctx.fillRect(x, y, 300, 190);
@@ -89,8 +98,15 @@ function routeFloorMarks(ctx, state) {
 }
 function paintLampRoomScene(ctx, state) {
   stoneSpeckle(ctx, 0, 0, 1280, 720, "#4a4258", 21);
+  valueMottle(ctx, 0, 0, 1280, 560, ["#6a5f80", "#332b42", "#8a7fa0"], 110, 491);
   woodGrain(ctx, 0, 560, 1280, 160, "#5d3a20", 7);
-  ctx.fillStyle = "#7a2e3a"; ctx.fillRect(420, 576, 420, 96);
+  const rugG2 = ctx.createLinearGradient(420, 576, 840, 672); rugG2.addColorStop(0, "#8a3644"); rugG2.addColorStop(1, "#5e1f2a");
+  ctx.fillStyle = rugG2; ctx.fillRect(420, 576, 420, 96);
+  ctx.save(); ctx.beginPath(); ctx.rect(420, 576, 420, 96); ctx.clip();
+  valueMottle(ctx, 420, 576, 420, 96, ["#a84a58", "#4a1620"], 34, 499);
+  ctx.strokeStyle = "rgba(201,162,39,0.75)"; ctx.lineWidth = 1.8;
+  for (let i = 0; i < 7; i++) { const dx = 480 + i * 52; ctx.beginPath(); ctx.moveTo(dx, 602); ctx.lineTo(dx + 17, 624); ctx.lineTo(dx, 646); ctx.lineTo(dx - 17, 624); ctx.closePath(); ctx.stroke(); }
+  ctx.restore();
   ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 3; ctx.strokeRect(420, 576, 420, 96);
   windowWithBram(ctx, state, 1010, 120);
   prismLens(ctx, 700, 300, state.lampLit);
@@ -103,7 +119,8 @@ function paintLampRoomScene(ctx, state) {
   dustMotes(ctx, 1280, 560, 97); ditherOverlay(ctx, 1280, 720, 101);
   brushStrokes(ctx, 0, 560, 1280, 160, ["#8a5a30", "#3a2412"], 90, 67, 56);
   routeFloorMarks(ctx, state);
-  drawNori(ctx, state.catX, state.catY, 2.05, { stride: state.stride || 0 });
+  drawNori(ctx, state.catX, state.catY, 2.38, { stride: state.stride || 0 });
   if (state.heldItem === "oil") drawItemIcon(ctx, "oil", state.catX + 52, state.catY - 52);
+  atmosphericWash(ctx, 1280, 720, 700, 300);
   paintVignette(ctx, 1280, 720);
 }

@@ -8,9 +8,23 @@ function paintNightSky(ctx, w, horizonY) {
   const g = ctx.createRadialGradient(640, 150, 40, 640, 150, 520);
   g.addColorStop(0, "rgba(140,170,255,0.20)"); g.addColorStop(1, "rgba(140,170,255,0)");
   ctx.fillStyle = g; ctx.fillRect(0, 0, w, horizonY);
+  valueMottle(ctx, 0, 0, w, horizonY, ["#2c427c", "#0a1030", "#3a5a9e", "#5a7ec2"], 130, 73);
   const rnd = seededRand(77);
+  // layered cloud bands: long horizontal brush veils so no sky reads empty
+  for (let b = 0; b < 7; b++) {
+    const cy = 30 + b * (horizonY / 8) + rnd() * 18;
+    ctx.strokeStyle = b % 2 ? "rgba(90,125,190,0.16)" : "rgba(150,180,230,0.12)";
+    ctx.lineCap = "round";
+    for (let i = 0; i < 9; i++) {
+      ctx.lineWidth = 5 + rnd() * 11;
+      const sx = rnd() * w * 0.85, len = 90 + rnd() * 200;
+      ctx.beginPath(); ctx.moveTo(sx, cy + (rnd() - 0.5) * 8);
+      ctx.quadraticCurveTo(sx + len / 2, cy + (rnd() - 0.5) * 12, sx + len, cy + (rnd() - 0.5) * 8); ctx.stroke();
+    }
+  }
   ctx.fillStyle = "rgba(255,255,255,0.85)";
-  for (let i = 0; i < 90; i++) { const x = rnd() * w, y = rnd() * horizonY * 0.8, r = rnd() * 1.6 + 0.5; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  for (let i = 0; i < 210; i++) { const x = rnd() * w, y = rnd() * horizonY * 0.85, r = rnd() * 1.6 + 0.5; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  for (let i = 0; i < 26; i++) { const x = rnd() * w, y = rnd() * horizonY * 0.7; ctx.fillStyle = "rgba(255,243,196,0.9)"; ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 7); ctx.fill(); ctx.fillStyle = "rgba(255,240,180,0.3)"; ctx.beginPath(); ctx.arc(x, y, 4.4, 0, 7); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,0.85)"; }
   ctx.fillStyle = "#f4ecd2";
   ctx.beginPath(); ctx.arc(1085, 92, 34, Math.PI * 0.42, Math.PI * 1.58); ctx.arc(1070, 92, 27, Math.PI * 1.5, Math.PI * 0.5, true); ctx.closePath(); ctx.fill();
   ctx.fillStyle = "rgba(244,236,210,0.18)"; ctx.beginPath(); ctx.arc(1085, 92, 50, 0, 7); ctx.fill();
@@ -138,10 +152,80 @@ function ditherOverlay(ctx, w, h, seed) {
   const rnd = seededRand(seed);
   for (let i = 0; i < 2600; i++) { ctx.fillStyle = rnd() > 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,10,0.06)"; ctx.fillRect(rnd() * w, rnd() * h, 2.2, 2.2); }
 }
+// r17: paint, not geometry — every field breaks into value, every edge breathes (mine)
+function valueMottle(ctx, x, y, w, h, colors, n, seed) {
+  const rnd = seededRand(seed);
+  for (let i = 0; i < n; i++) {
+    ctx.fillStyle = colors[Math.floor(rnd() * colors.length)];
+    ctx.globalAlpha = 0.05 + rnd() * 0.09;
+    const mx = x + rnd() * w, my = y + rnd() * h, mr = 8 + rnd() * 30;
+    ctx.beginPath(); ctx.ellipse(mx, my, mr, mr * (0.35 + rnd() * 0.4), rnd() * 3.2, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+function furEdge(ctx, cx, cy, rx, ry, color, n, seed, a0, a1) {
+  const rnd = seededRand(seed);
+  ctx.strokeStyle = color; ctx.lineCap = "round";
+  for (let i = 0; i < n; i++) {
+    const a = a0 + (a1 - a0) * (i / Math.max(1, n - 1)) + (rnd() - 0.5) * 0.05;
+    const ex = cx + Math.cos(a) * rx, ey = cy + Math.sin(a) * ry;
+    const out = 1.1 + rnd() * 2.1;
+    ctx.lineWidth = 0.9 + rnd() * 1.1;
+    ctx.beginPath(); ctx.moveTo(ex, ey);
+    ctx.quadraticCurveTo(ex + Math.cos(a) * out * 0.6, ey + Math.sin(a) * out * 0.6 + 1.5, ex + Math.cos(a) * out, ey + Math.sin(a) * out + 2.5);
+    ctx.stroke();
+  }
+}
+function modeledShade(ctx, cx, cy, rx, ry, lightFromRight) {
+  const g = ctx.createLinearGradient(cx - rx, 0, cx + rx, 0);
+  if (lightFromRight) { g.addColorStop(0, "rgba(24,36,72,0.34)"); g.addColorStop(0.55, "rgba(24,36,72,0)"); g.addColorStop(1, "rgba(255,214,140,0.22)"); }
+  else { g.addColorStop(0, "rgba(255,214,140,0.22)"); g.addColorStop(0.45, "rgba(24,36,72,0)"); g.addColorStop(1, "rgba(24,36,72,0.34)"); }
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 7); ctx.fill();
+  const top = ctx.createLinearGradient(0, cy - ry, 0, cy + ry);
+  top.addColorStop(0, "rgba(255,226,170,0.16)"); top.addColorStop(0.6, "rgba(255,226,170,0)"); top.addColorStop(1, "rgba(10,14,34,0.20)");
+  ctx.fillStyle = top; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, 7); ctx.fill();
+}
+function featherScallops(ctx, cx, cy, w, rows, seed) {
+  const rnd = seededRand(seed);
+  for (let r = 0; r < rows; r++) {
+    const yy = cy + r * 6.5, n = 5 - (r > 2 ? 1 : 0);
+    for (let i = 0; i < n; i++) {
+      const xx = cx - w / 2 + (i + 0.5) * (w / n) + (r % 2) * 3;
+      ctx.strokeStyle = "rgba(110,132,168," + (0.35 + rnd() * 0.3) + ")"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(xx, yy, w / n * 0.52, 0.25, 2.9); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.55)";
+      ctx.beginPath(); ctx.arc(xx, yy - 1.2, w / n * 0.52, 0.5, 2.2); ctx.stroke();
+    }
+  }
+}
+function paperPanel(ctx, x, y, w, h, seed) {
+  const g = ctx.createLinearGradient(x, y, x, y + h);
+  g.addColorStop(0, "rgba(246,236,212,0.94)"); g.addColorStop(0.5, "rgba(238,224,188,0.94)"); g.addColorStop(1, "rgba(224,204,162,0.94)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.fill();
+  valueMottle(ctx, x + 4, y + 4, w - 8, h - 8, ["#c9a86a", "#fff8e2", "#a8884e"], 26, seed);
+  ctx.strokeStyle = "#8a6d14"; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.stroke();
+  ctx.strokeStyle = "rgba(138,109,20,0.45)"; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.roundRect(x + 4, y + 4, w - 8, h - 8, 6); ctx.stroke();
+  [[x + 9, y + 9], [x + w - 9, y + 9], [x + 9, y + h - 9], [x + w - 9, y + h - 9]].forEach(p => {
+    ctx.fillStyle = "#c9a227"; ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(255,244,200,0.8)"; ctx.beginPath(); ctx.arc(p[0] - 1, p[1] - 1, 1.2, 0, 7); ctx.fill();
+  });
+}
+function atmosphericWash(ctx, w, h, warmX, warmY) {
+  const cool = ctx.createLinearGradient(0, 0, 0, h);
+  cool.addColorStop(0, "rgba(90,130,200,0.07)"); cool.addColorStop(0.55, "rgba(90,130,200,0)"); cool.addColorStop(1, "rgba(255,190,110,0.06)");
+  ctx.fillStyle = cool; ctx.fillRect(0, 0, w, h);
+  const warm = ctx.createRadialGradient(warmX, warmY, 30, warmX, warmY, 520);
+  warm.addColorStop(0, "rgba(255,206,120,0.16)"); warm.addColorStop(1, "rgba(255,206,120,0)");
+  ctx.fillStyle = warm; ctx.fillRect(0, 0, w, h);
+}
 function drawLighthouse(ctx, x, baseY, lit) {
   const w = 92, h = 330;
   stoneSpeckle(ctx, x, baseY - h, w, h, "#e8e2d2", 9);
-  ctx.fillStyle = "#c0392b"; ctx.fillRect(x, baseY - h + 58, w, 44); ctx.fillRect(x, baseY - h + 160, w, 44);
+  valueMottle(ctx, x, baseY - h, w, h, ["#fff6e0", "#c8bfa4", "#9c9480"], 40, 523);
+  const bandG = ctx.createLinearGradient(x, 0, x + w, 0); bandG.addColorStop(0, "#a83226"); bandG.addColorStop(0.5, "#d84a3a"); bandG.addColorStop(1, "#8e2418");
+  ctx.fillStyle = bandG; ctx.fillRect(x, baseY - h + 58, w, 44); ctx.fillRect(x, baseY - h + 160, w, 44);
+  ctx.fillStyle = "rgba(255,220,180,0.28)"; ctx.fillRect(x, baseY - h + 58, w, 5); ctx.fillRect(x, baseY - h + 160, w, 5);
+  ctx.fillStyle = "rgba(60,16,10,0.3)"; ctx.fillRect(x, baseY - h + 97, w, 5); ctx.fillRect(x, baseY - h + 199, w, 5);
   ctx.fillStyle = "rgba(10,14,30,0.18)"; ctx.fillRect(x + w - 18, baseY - h, 18, h);
   const cyl = ctx.createLinearGradient(x, 0, x + w, 0);
   cyl.addColorStop(0, "rgba(255,240,200,0.20)"); cyl.addColorStop(0.35, "rgba(255,240,200,0)"); cyl.addColorStop(1, "rgba(8,12,28,0.30)");

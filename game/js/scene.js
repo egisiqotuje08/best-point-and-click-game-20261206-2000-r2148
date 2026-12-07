@@ -12,7 +12,7 @@ function drawScene(ctx, state) {
   drawInventoryStrip(ctx, state);
   drawDialogue(ctx, state);
   if (state.scene === "harbor") drawBramReaction(ctx, state, 14, 64);
-  ctx.fillStyle = "rgba(8,12,28,0.85)"; ctx.fillRect(14, 14, 430, 40);
-  ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "left";
+  paperPanel(ctx, 14, 14, 430, 40, 431);
+  ctx.fillStyle = "#3a2c10"; ctx.font = "bold 22px sans-serif"; ctx.textAlign = "left";
   ctx.fillText("Lighthouse Cat", 28, 42);
 }

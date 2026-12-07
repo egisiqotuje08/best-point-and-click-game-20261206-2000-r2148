@@ -2,18 +2,20 @@
 "use strict";
 function drawInventoryStrip(ctx, state) {
   const y = 660;
-  ctx.fillStyle = "rgba(8,12,28,0.85)"; ctx.fillRect(14, y, 372, 52);
-  ctx.strokeStyle = "rgba(255,220,140,0.45)"; ctx.lineWidth = 2; ctx.strokeRect(14, y, 372, 52);
-  ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 18px sans-serif"; ctx.textAlign = "left";
+  paperPanel(ctx, 14, y, 372, 52, 421);
+  ctx.fillStyle = "#3a2c10"; ctx.font = "bold 18px sans-serif"; ctx.textAlign = "left";
   ctx.fillText("Inventory", 26, y + 22);
   state.inventory.slice(0, 4).forEach((item, i) => {
-    const ix = 26 + i * 78;
-    ctx.fillStyle = state.heldItem === item ? "#f2c14e" : "#2b3a63";
-    ctx.fillRect(ix, y + 28, 66, 20);
-    ctx.fillStyle = state.heldItem === item ? "#22304f" : "#f4ecd2";
-    ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(ITEM_NAMES[item] || item, ix + 33, y + 43);
-    drawItemIcon(ctx, item, ix + 33, y + 14);
+    const ix = 18 + i * 88;
+    const held = state.heldItem === item;
+    const chipG = ctx.createLinearGradient(ix, y + 28, ix, y + 48);
+    if (held) { chipG.addColorStop(0, "#f6c84e"); chipG.addColorStop(1, "#c98f1c"); } else { chipG.addColorStop(0, "#4a5a80"); chipG.addColorStop(1, "#2b3a63"); }
+    ctx.fillStyle = chipG; ctx.beginPath(); ctx.roundRect(ix, y + 28, 84, 20, 6); ctx.fill();
+    ctx.strokeStyle = held ? "#8a6d14" : "rgba(20,28,52,0.6)"; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.fillStyle = held ? "#22304f" : "#f4ecd2";
+    ctx.font = "bold 11.5px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(ITEM_NAMES[item] || item, ix + 47, y + 43);
+    drawItemIcon(ctx, item, ix + 11, y + 38);
   });
 }
 function drawItemIcon(ctx, item, x, y) {

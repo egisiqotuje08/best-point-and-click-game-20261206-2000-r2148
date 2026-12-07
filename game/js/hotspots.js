@@ -35,12 +35,20 @@ function drawVerbPills(ctx, state, hoverId) {
     ctx.font = "bold 20px sans-serif";
     const w = ctx.measureText(h.verb).width + 30;
     const x = h.x - w / 2, y = h.y - 20;
-    ctx.fillStyle = "rgba(10,16,36,0.92)";
+    // aged-paper pill, brass rim: readable like a keeper's tag, not a HUD chip
+    const pillG = ctx.createLinearGradient(x, y, x, y + 40);
+    pillG.addColorStop(0, "rgba(248,238,214,0.95)"); pillG.addColorStop(1, "rgba(228,208,168,0.95)");
+    ctx.fillStyle = pillG;
     ctx.beginPath(); ctx.roundRect(x, y, w, 40, 20); ctx.fill();
-    ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = "#ffe9a8";
+    ctx.strokeStyle = "#8a6d14"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#c9a227"; ctx.beginPath(); ctx.arc(x + 12, y + 20, 3, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + w - 12, y + 20, 3, 0, 7); ctx.fill();
+    ctx.fillStyle = "#2b2110";
     ctx.textAlign = "center"; ctx.fillText(h.verb, h.x, y + 28);
-    ctx.fillStyle = "#ffe9a8"; ctx.beginPath(); ctx.arc(h.x, h.y + 34, 4, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(138,109,20,0.75)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(h.x, y + 40); ctx.lineTo(h.x, h.y + 30); ctx.stroke();
+    ctx.fillStyle = "#c9a227"; ctx.beginPath(); ctx.arc(h.x, h.y + 34, 4, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(255,244,200,0.85)"; ctx.beginPath(); ctx.arc(h.x - 1.2, h.y + 32.8, 1.4, 0, 7); ctx.fill();
   });
 }
 function drawCursorChip(ctx, state, mx, my) {

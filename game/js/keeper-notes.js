@@ -10,9 +10,9 @@ function keeperNotesFor(state) {
 }
 function drawKeeperNotes(ctx, state, x, y) {
   const notes = keeperNotesFor(state);
-  ctx.fillStyle = "rgba(244,236,210,0.94)"; ctx.fillRect(x, y, 252, 30 + notes.length * 30);
-  ctx.strokeStyle = "#8a6d14"; ctx.lineWidth = 2; ctx.strokeRect(x, y, 252, 30 + notes.length * 30);
+  paperPanel(ctx, x, y, 252, 30 + notes.length * 30, 521);
   ctx.fillStyle = "#c0392b"; ctx.beginPath(); ctx.arc(x + 126, y + 8, 5, 0, 7); ctx.fill();
+  ctx.fillStyle = "rgba(255,220,200,0.85)"; ctx.beginPath(); ctx.arc(x + 124.4, y + 6.4, 1.7, 0, 7); ctx.fill();
   ctx.fillStyle = "#22304f"; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "left";
   ctx.fillText("Keeper's notes", x + 14, y + 26);
   ctx.font = "20px sans-serif";

@@ -45,10 +45,20 @@ function routeOilPuzzle(ctx, state) {
 }
 function paintNookScene(ctx, state) {
   woodGrain(ctx, 0, 0, 1280, 720, "#6e4526", 17);
+  valueMottle(ctx, 0, 0, 1280, 560, ["#8a5a30", "#3a2412", "#b87a40"], 110, 467);
   ctx.fillStyle = "rgba(20,10,4,0.35)"; ctx.fillRect(0, 0, 1280, 120);
   woodGrain(ctx, 0, 560, 1280, 160, "#5d3a20", 19);
-  ctx.fillStyle = "#7a2e3a"; ctx.fillRect(480, 580, 340, 80);
+  // rug: woven border, diamond field, worn patches — not a flat slab
+  const rugG = ctx.createLinearGradient(480, 580, 820, 660); rugG.addColorStop(0, "#8a3644"); rugG.addColorStop(1, "#5e1f2a");
+  ctx.fillStyle = rugG; ctx.fillRect(480, 580, 340, 80);
+  ctx.save(); ctx.beginPath(); ctx.rect(480, 580, 340, 80); ctx.clip();
+  valueMottle(ctx, 480, 580, 340, 80, ["#a84a58", "#4a1620", "#c98a6a"], 36, 479);
+  ctx.strokeStyle = "rgba(201,162,39,0.8)"; ctx.lineWidth = 1.8;
+  for (let i = 0; i < 6; i++) { const dx = 530 + i * 48; ctx.beginPath(); ctx.moveTo(dx, 600); ctx.lineTo(dx + 16, 620); ctx.lineTo(dx, 640); ctx.lineTo(dx - 16, 620); ctx.closePath(); ctx.stroke(); }
+  ctx.fillStyle = "rgba(255,220,170,0.18)"; ctx.beginPath(); ctx.ellipse(640, 622, 60, 12, 0, 0, 7); ctx.fill();
+  ctx.restore();
   ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 3; ctx.strokeRect(480, 580, 340, 80);
+  ctx.strokeStyle = "rgba(201,162,39,0.5)"; ctx.lineWidth = 1.4; ctx.strokeRect(490, 588, 320, 64);
   ctx.fillStyle = "#ffd76a"; ctx.fillRect(1050, 160, 130, 150);
   ctx.strokeStyle = "#4a2c18"; ctx.lineWidth = 5; ctx.strokeRect(1050, 160, 130, 150);
   ctx.beginPath(); ctx.moveTo(1115, 160); ctx.lineTo(1115, 310); ctx.stroke();
@@ -56,9 +66,10 @@ function paintNookScene(ctx, state) {
   nookProps(ctx, state);
   routeOilPuzzle(ctx, state);
   drawKeeperNotes(ctx, state, 60, 380);
-  drawBram(ctx, 470, 560, 1.6, { routeTag: bramRemembers(state), raisesLantern: state.bramRaisesLantern });
-  drawNori(ctx, state.catX, state.catY, 2.0, { stride: state.stride || 0 });
+  drawBram(ctx, 470, 560, 1.82, { routeTag: bramRemembers(state), raisesLantern: state.bramRaisesLantern });
+  drawNori(ctx, state.catX, state.catY, 2.32, { stride: state.stride || 0 });
   brushStrokes(ctx, 0, 0, 1280, 560, ["#8a5a30", "#4a2c18", "#b87a40", "#d89a58"], 280, 71, 40);
   dustMotes(ctx, 1280, 560, 103); ditherOverlay(ctx, 1280, 720, 107);
+  atmosphericWash(ctx, 1280, 720, 1115, 235);
   paintVignette(ctx, 1280, 720);
 }

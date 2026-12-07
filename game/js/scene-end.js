@@ -48,5 +48,6 @@ function paintEndingScene(ctx, state) {
   brushStrokes(ctx, 0, 0, 1280, 430, ["#3a5a9e", "#5a7ec2"], 110, 73, 70);
   brushStrokes(ctx, 0, 430, 1280, 150, ["#2c5a9e", "#7fa8d8"], 110, 79, 60);
   fogBand(ctx, 1280, 396, 60, 0.14);
+  foregroundPosts(ctx, 1280, 720);
   paintVignette(ctx, 1280, 720);
 }

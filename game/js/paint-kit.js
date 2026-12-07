@@ -107,6 +107,19 @@ function rimLight(ctx, x, y, rx, ry) {
   ctx.strokeStyle = "rgba(255,226,160,0.75)"; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, -0.9, 0.7); ctx.stroke();
 }
+function foregroundPosts(ctx, w, h) {
+  ctx.fillStyle = "rgba(6,8,18,0.92)";
+  ctx.fillRect(-30, h - 210, 64, 210); ctx.fillRect(w - 40, h - 180, 70, 180);
+  ctx.fillRect(-30, h - 210, 64, 14); ctx.fillRect(w - 40, h - 180, 70, 14);
+  ctx.strokeStyle = "rgba(6,8,18,0.9)"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(2, h - 196); ctx.quadraticCurveTo(120, h - 160, 240, h - 190); ctx.stroke();
+}
+function distantShore(ctx, w, y) {
+  ctx.fillStyle = "rgba(24,40,78,0.85)";
+  ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(180, y - 26); ctx.lineTo(360, y - 8); ctx.lineTo(560, y - 20); ctx.lineTo(760, y); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "rgba(255,214,106,0.8)";
+  [[120, y - 14], [300, y - 8], [520, y - 12]].forEach(p => ctx.fillRect(p[0], p[1], 3.4, 3.4));
+}
 function drawLighthouse(ctx, x, baseY, lit) {
   const w = 92, h = 330;
   stoneSpeckle(ctx, x, baseY - h, w, h, "#e8e2d2", 9);

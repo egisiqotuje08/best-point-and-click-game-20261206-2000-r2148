@@ -79,5 +79,7 @@ function paintHarborScene(ctx, state) {
   brushStrokes(ctx, 0, 430, 1280, 150, ["#2c5a9e", "#7fa8d8", "#16305e"], 120, 53, 60);
   brushStrokes(ctx, 0, 540, 1280, 180, ["#8a5a30", "#3a2412", "#c98a4a"], 140, 57, 64);
   fogBand(ctx, 1280, 396, 60, 0.16);
+  distantShore(ctx, 1280, 436);
+  foregroundPosts(ctx, 1280, 720);
   paintVignette(ctx, 1280, 720);
 }

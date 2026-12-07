@@ -45,7 +45,7 @@ function setupShot(name) {
   if (shotParam) state.frozen = true;
 }
 const shotParam = new URLSearchParams(location.search).get("shot");
-if (shotParam) { setupShot(shotParam); const mm = { cover: [838, 300], nook: [800, 472], lamp: [880, 332], end: [640, 362] }[shotParam] || [838, 300]; mouseX = mm[0]; mouseY = mm[1]; }
+if (shotParam) { setupShot(shotParam); const mm = { cover: [262, 300], nook: [800, 472], lamp: [880, 332], end: [640, 362] }[shotParam] || [838, 300]; mouseX = mm[0]; mouseY = mm[1]; }
 else say(state, "Bram", bramGreeting(state));
 canvas.addEventListener("mousemove", e => {
   const r = canvas.getBoundingClientRect();

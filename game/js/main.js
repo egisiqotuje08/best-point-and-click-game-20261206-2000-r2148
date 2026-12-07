@@ -6,7 +6,7 @@ const state = createGameState();
 let mouseX = 640, mouseY = 300, lastT = performance.now();
 function setupShot(name) {
   if (name === "cover") {
-    state.inventory = ["lantern", "rag", "fish"]; state.heldItem = "fish";
+    state.inventory = ["lantern", "fish"]; state.heldItem = "fish";
     state.catX = 500; state.catY = 560; state.stride = 1; state.frozen = true;
     state.target = { walkX: 790, walkY: 560 };
     say(state, "Bram", "Evening, cat. The gull has my key — she trades in shine. Fish or button, your call.");
@@ -22,6 +22,17 @@ function setupShot(name) {
     state.bramHeard = { "route-fish": true }; bramReact(state, "route-fish");
     state.catX = 620; state.catY = 560; state.stride = 1;
     say(state, "Bram", "Her pawprints end under the bench — oil's there. Or take the spare wick and burn brighter. Choose like you mean it.");
+  } else if (name === "nook-button") {
+    state.route = "button"; state.hasKey = true; state.doorOpen = true; state.scene = "nook";
+    state.inventory = ["lantern", "key"];
+    state.bramHeard = { "route-button": true }; bramReact(state, "route-button");
+    state.catX = 620; state.catY = 560; state.stride = 1;
+    say(state, "Bram", "Her medal glints in the drawer — oil's beside it. Or take the spare wick and burn brighter. Choose like you mean it.");
+  } else if (name === "end-button") {
+    state.route = "button"; state.hasKey = true; state.coursePlotted = true;
+    state.tideRead = true; state.reefMarked = true; state.lampLit = true;
+    state.ending = "safe"; state.scene = "end";
+    say(state, "Bram", "Her medal flashes in the beam — the reef is marked twice over. Safe water, cat.");
   } else if (name === "lamp") {
     state.route = "fish"; state.hasKey = true; state.doorOpen = true; state.scene = "lamp";
     state.inventory = ["lantern", "rag", "key", "oil"]; state.heldItem = "oil";
@@ -45,7 +56,7 @@ function setupShot(name) {
   if (shotParam) state.frozen = true;
 }
 const shotParam = new URLSearchParams(location.search).get("shot");
-if (shotParam) { setupShot(shotParam); const mm = { cover: [262, 300], nook: [800, 472], lamp: [880, 332], "lamp-button": [880, 332], end: [640, 362] }[shotParam] || [838, 300]; mouseX = mm[0]; mouseY = mm[1]; }
+if (shotParam) { setupShot(shotParam); const mm = { cover: [262, 300], nook: [800, 472], lamp: [880, 332], "lamp-button": [880, 332], "nook-button": [800, 472], "end-button": [640, 362], end: [640, 362] }[shotParam] || [838, 300]; mouseX = mm[0]; mouseY = mm[1]; }
 else say(state, "Bram", bramGreeting(state));
 canvas.addEventListener("mousemove", e => {
   const r = canvas.getBoundingClientRect();

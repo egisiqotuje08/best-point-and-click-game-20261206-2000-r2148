@@ -86,11 +86,36 @@ function drawBeamCatSilhouette(ctx, x, y, scale) {
   ctx.strokeStyle = "rgba(255,224,150,0.85)"; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-44, -4); ctx.quadraticCurveTo(-78, -26, -70, -52); ctx.stroke();
   ctx.restore();
 }
+function brushStrokes(ctx, x, y, w, h, colors, n, seed, len) {
+  const rnd = seededRand(seed);
+  ctx.lineCap = "round";
+  for (let i = 0; i < n; i++) {
+    ctx.strokeStyle = colors[Math.floor(rnd() * colors.length)];
+    ctx.globalAlpha = 0.05 + rnd() * 0.10;
+    ctx.lineWidth = 3 + rnd() * 7;
+    const sx = x + rnd() * w, sy = y + rnd() * h, L = (len || 46) * (0.5 + rnd());
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(sx + L / 2, sy + (rnd() - 0.5) * 8, sx + L, sy + (rnd() - 0.5) * 6); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+function fogBand(ctx, w, y, h, alpha) {
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, "rgba(170,195,235,0)"); g.addColorStop(0.5, "rgba(170,195,235," + alpha + ")"); g.addColorStop(1, "rgba(170,195,235,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, y, w, h);
+}
+function rimLight(ctx, x, y, rx, ry) {
+  ctx.strokeStyle = "rgba(255,226,160,0.75)"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, -0.9, 0.7); ctx.stroke();
+}
 function drawLighthouse(ctx, x, baseY, lit) {
   const w = 92, h = 330;
   stoneSpeckle(ctx, x, baseY - h, w, h, "#e8e2d2", 9);
   ctx.fillStyle = "#c0392b"; ctx.fillRect(x, baseY - h + 58, w, 44); ctx.fillRect(x, baseY - h + 160, w, 44);
   ctx.fillStyle = "rgba(10,14,30,0.18)"; ctx.fillRect(x + w - 18, baseY - h, 18, h);
+  const cyl = ctx.createLinearGradient(x, 0, x + w, 0);
+  cyl.addColorStop(0, "rgba(255,240,200,0.20)"); cyl.addColorStop(0.35, "rgba(255,240,200,0)"); cyl.addColorStop(1, "rgba(8,12,28,0.30)");
+  ctx.fillStyle = cyl; ctx.fillRect(x, baseY - h, w, h);
+  brushStrokes(ctx, x, baseY - h, w, h, ["#ffffff", "#b8c4dc", "#8a94b0"], 60, 41, 22);
   ctx.fillStyle = "#2b3350"; ctx.fillRect(x - 8, baseY - h - 26, w + 16, 26);
   ctx.fillStyle = lit ? "#ffd76a" : "#3a4668"; ctx.fillRect(x + 18, baseY - h - 52, w - 36, 26);
   ctx.fillStyle = "#232b47"; ctx.beginPath(); ctx.moveTo(x + 6, baseY - h - 52); ctx.lineTo(x + w / 2, baseY - h - 84); ctx.lineTo(x + w - 6, baseY - h - 52); ctx.closePath(); ctx.fill();

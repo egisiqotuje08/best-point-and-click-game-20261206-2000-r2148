@@ -5,7 +5,7 @@ function createGameState() {
   return {
     scene: "harbor", route: null, hasKey: false, doorOpen: false,
     readLogbook: false, sawShip: false, coursePlotted: false, lampLit: false,
-    tideRead: false, reefMarked: false, bramHeard: {}, inventory: ["lantern", "rag"],
+    tideRead: false, reefMarked: false, bramHeard: {}, inventory: ["lantern", "rag"], lampChoice: null, hasOil: false,
     dialogue: null, ending: null, catX: 430, catY: 560, target: null, verb: null
   };
 }
@@ -40,8 +40,26 @@ function takeButton(state) {
 }
 function openLampDoor(state) {
   if (!state.hasKey) return say(state, "Nori", "Locked. The gull on the post has the brass key — the logbook knows her price.");
-  state.doorOpen = true; state.scene = "lamp";
-  return say(state, "Bram", state.route === "fish" ? "Mind the wet pawprints — your fed gull has already been through." : "See her medal glint in the window? Your traded gull keeps watch.");
+  state.doorOpen = true; state.scene = "nook";
+  return say(state, "Bram", state.route === "fish" ? "Through my nook first, cat — mind the wet pawprints, your fed gull has already been through. The oil's under the bench where her trail ends." : "Through my nook first, cat — your traded gull's medal glints in my drawer. The oil's beside it.");
+}
+function takeOilCan(state) {
+  if (state.lampChoice) return say(state, "Bram", "You chose the " + state.lampChoice + ", cat. The lamp remembers choices too.");
+  state.lampChoice = "oil"; state.hasOil = true;
+  if (!state.inventory.includes("oil")) state.inventory.push("oil");
+  bramReact(state, "choice-oil");
+  return say(state, "Bram", "Oil it is — steady and sure. The wick stays in its drawer; no second thoughts now.");
+}
+function takeSpareWick(state) {
+  if (state.lampChoice) return say(state, "Bram", "You chose the " + state.lampChoice + ", cat. The lamp remembers choices too.");
+  state.lampChoice = "wick"; state.hasOil = true;
+  if (!state.inventory.includes("oil")) state.inventory.push("oil");
+  bramReact(state, "choice-wick");
+  return say(state, "Bram", "The spare wick — she'll burn brighter and shorter. Bold, cat. No second thoughts now.");
+}
+function enterLampRoom(state) {
+  state.scene = "lamp";
+  return say(state, "Bram", state.lampChoice === "wick" ? "Wick trimmed bright. Now sight her, plot her, and light her bold." : "Oil in hand. Now sight her, plot her, and light her steady.");
 }
 function lookThroughTelescope(state) {
   state.sawShip = true; bramReact(state, "telescope");
@@ -65,7 +83,7 @@ function markReefFromStars(state) {
 function lightTheLamp(state) {
   if (!state.coursePlotted) return say(state, "Bram", "Light her blind and she'll steer by hope. Sight the ship, plot her course — then light.");
   state.lampLit = true;
-  const safe = state.tideRead && state.reefMarked;
+  const safe = state.tideRead && state.reefMarked && state.hasOil;
   state.ending = safe ? "safe" : "near-miss";
   state.scene = "end";
   return say(state, "Bram", state.route === "fish" ? "She escorts the beam, fishbone and all. Safe water, cat." : "Her medal flashes in the beam — the reef is marked twice over. Safe water, cat.");

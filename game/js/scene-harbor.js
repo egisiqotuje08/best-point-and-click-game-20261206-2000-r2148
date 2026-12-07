@@ -75,5 +75,9 @@ function paintHarborScene(ctx, state) {
     ctx.fillStyle = "rgba(246,234,210,0.5)";
     for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.ellipse(state.catX - i * 26, state.catY + 4, 6, 3.4, 0, 0, 7); ctx.fill(); }
   }
+  brushStrokes(ctx, 0, 0, 1280, 430, ["#3a5a9e", "#5a7ec2", "#22346b"], 130, 51, 70);
+  brushStrokes(ctx, 0, 430, 1280, 150, ["#2c5a9e", "#7fa8d8", "#16305e"], 120, 53, 60);
+  brushStrokes(ctx, 0, 540, 1280, 180, ["#8a5a30", "#3a2412", "#c98a4a"], 140, 57, 64);
+  fogBand(ctx, 1280, 396, 60, 0.16);
   paintVignette(ctx, 1280, 720);
 }

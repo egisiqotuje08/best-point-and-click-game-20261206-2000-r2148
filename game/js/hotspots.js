@@ -13,6 +13,11 @@ function hotspotsForScene(state) {
       { id: "bucket", verb: "Look in Bucket", x: 640, y: 470, walkX: 620, walkY: 560 }
     ];
   }
+  if (state.scene === "nook") return [
+    { id: "oil", verb: state.route === "fish" ? "Follow Pawprints to Oil" : "Open Glinting Drawer", x: 800, y: 440, walkX: 780, walkY: 560 },
+    { id: "wick", verb: "Take Spare Wick", x: 300, y: 396, walkX: 350, walkY: 560 },
+    { id: "stairs", verb: "Climb to Lamp Room", x: 1080, y: 380, walkX: 1020, walkY: 560 }
+  ];
   if (state.scene === "lamp") return [
     { id: "telescope", verb: "Use Telescope", x: 880, y: 300, walkX: 840, walkY: 560 },
     { id: "chart", verb: "Plot the Course", x: 480, y: 342, walkX: 540, walkY: 560 },
@@ -52,6 +57,11 @@ function runHotspot(state, id) {
     if (id === "bram") return say(state, "Bram", bramGreeting(state));
     if (id === "door") return openLampDoor(state);
     if (id === "bucket") return lookInBucket(state);
+  }
+  if (state.scene === "nook") {
+    if (id === "oil") return takeOilCan(state);
+    if (id === "wick") return takeSpareWick(state);
+    if (id === "stairs") return state.lampChoice ? enterLampRoom(state) : say(state, "Bram", "Empty paws won't light her, cat. Oil or wick — choose one, and choose like you mean it.");
   }
   if (state.scene === "lamp") {
     if (id === "telescope") return lookThroughTelescope(state);

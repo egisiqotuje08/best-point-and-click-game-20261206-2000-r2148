@@ -5,7 +5,9 @@ const BRAM_REACTIONS = {
   "bucket": "That bucket's for the gull, mind. Fed gulls escort; hungry gulls negotiate.",
   "telescope": "You saw her too, then. Low and dark. Chart's on the table — sight first, plot second.",
   "route-fish": "Fed, not traded. She'll escort the beam — and leave wet pawprints all through my lamp room.",
-  "route-button": "Traded, not fed. Medal on her chest now. She'll guard the beam and glint off the reef."
+  "route-button": "Traded, not fed. Medal on her chest now. She'll guard the beam and glint off the reef.",
+  "choice-oil": "Oil, steady and sure. You chose like a keeper, cat.",
+  "choice-wick": "The bright wick. You chose like a storm, cat."
 };
 function bramReact(state, event) {
   if (state.bramHeard[event]) return null;

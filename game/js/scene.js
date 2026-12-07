@@ -1,7 +1,8 @@
 // scene.js — one entry point that paints whichever scene the state is in
 "use strict";
 function drawScene(ctx, state) {
-  if (state.scene === "lamp") paintLampRoomScene(ctx, state);
+  if (state.scene === "nook") paintNookScene(ctx, state);
+  else if (state.scene === "lamp") paintLampRoomScene(ctx, state);
   else if (state.scene === "end") paintEndingScene(ctx, state);
   else paintHarborScene(ctx, state);
   drawVerbPills(ctx, state, state.hoverId);

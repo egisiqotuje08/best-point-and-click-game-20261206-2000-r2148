@@ -45,5 +45,8 @@ function paintEndingScene(ctx, state) {
   ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2; ctx.strokeRect(440, 56, 400, 52);
   ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "center";
   ctx.fillText(state.ending === "safe" ? "SAFE WATER — SHE'S HOME" : "NEAR MISS — SHE SCRAPES BY", 640, 90);
+  brushStrokes(ctx, 0, 0, 1280, 430, ["#3a5a9e", "#5a7ec2"], 110, 73, 70);
+  brushStrokes(ctx, 0, 430, 1280, 150, ["#2c5a9e", "#7fa8d8"], 110, 79, 60);
+  fogBand(ctx, 1280, 396, 60, 0.14);
   paintVignette(ctx, 1280, 720);
 }

@@ -9,7 +9,8 @@ function drawNori(ctx, x, y, s, opts) {
   ctx.strokeStyle = "#f6ead2"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-45, -48 + stride * 3); ctx.lineTo(-44, -54 + stride * 3); ctx.stroke();
   ctx.strokeStyle = "#c96a22"; ctx.lineWidth = 2.4;
   [-38, -44].forEach((tx, i) => { ctx.beginPath(); ctx.moveTo(tx, -30 - i * 8); ctx.lineTo(tx - 4, -24 - i * 8); ctx.stroke(); });
-  ctx.fillStyle = "#e8913a"; ctx.beginPath(); ctx.ellipse(0, -18, 30, 17, 0, 0, 7); ctx.fill();
+  const coat = ctx.createLinearGradient(0, -36, 0, 0); coat.addColorStop(0, "#f2a85a"); coat.addColorStop(1, "#c96a22"); ctx.fillStyle = coat; ctx.beginPath(); ctx.ellipse(0, -18, 30, 17, 0, 0, 7); ctx.fill();
+  rimLight(ctx, 2, -19, 30, 17);
   ctx.fillStyle = "#f6ead2"; ctx.beginPath(); ctx.ellipse(6, -11, 17, 9, 0, 0, 7); ctx.fill();
   ctx.strokeStyle = "#c96a22"; ctx.lineWidth = 3;
   [-14, -4, 6].forEach(sx => { ctx.beginPath(); ctx.moveTo(sx, -32); ctx.lineTo(sx + 3, -22); ctx.stroke(); });
@@ -30,7 +31,8 @@ function drawBram(ctx, x, y, s, opts) {
   const o = opts || {};
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   groundShadow(ctx, 0, 2, 26);
-  ctx.fillStyle = "#33506e"; ctx.fillRect(-13, -52, 26, 52);
+  const coatB = ctx.createLinearGradient(-13, 0, 13, 0); coatB.addColorStop(0, "#41658a"); coatB.addColorStop(1, "#243c56"); ctx.fillStyle = coatB; ctx.fillRect(-13, -52, 26, 52);
+  ctx.strokeStyle = "rgba(255,226,160,0.6)"; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(13, -52); ctx.lineTo(13, -4); ctx.stroke();
   ctx.fillStyle = "#2a425e"; ctx.fillRect(-13, -52, 9, 52);
   ctx.fillStyle = "#e8b98a"; ctx.beginPath(); ctx.arc(0, -64, 13, 0, 7); ctx.fill();
   ctx.fillStyle = "#d8d2c2"; ctx.beginPath(); ctx.arc(0, -56, 9, 0, Math.PI); ctx.fill();

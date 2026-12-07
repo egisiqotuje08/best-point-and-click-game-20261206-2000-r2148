@@ -16,6 +16,12 @@ function setupShot(name) {
     feedGullForKey(Object.assign(state, { inventory: ["lantern", "rag", "fish"] }));
     state.arrivalFish = true;
     say(state, "Bram", "You fed her, not traded. She'll escort the beam tonight — watch the lamp room floor.");
+  } else if (name === "nook") {
+    state.route = "fish"; state.hasKey = true; state.doorOpen = true; state.scene = "nook";
+    state.inventory = ["lantern", "rag", "key"];
+    state.bramHeard = { "route-fish": true }; bramReact(state, "route-fish");
+    state.catX = 620; state.catY = 560; state.stride = 1;
+    say(state, "Bram", "Her pawprints end under the bench — oil's there. Or take the spare wick and burn brighter. Choose like you mean it.");
   } else if (name === "lamp") {
     state.route = "fish"; state.hasKey = true; state.doorOpen = true; state.scene = "lamp";
     state.inventory = ["lantern", "rag", "key", "oil"]; state.heldItem = "oil";
@@ -39,7 +45,7 @@ function setupShot(name) {
   if (shotParam) state.frozen = true;
 }
 const shotParam = new URLSearchParams(location.search).get("shot");
-if (shotParam) { setupShot(shotParam); const mm = { cover: [838, 300], arrival: [1024, 452], lamp: [880, 332], end: [640, 362] }[shotParam] || [838, 300]; mouseX = mm[0]; mouseY = mm[1]; }
+if (shotParam) { setupShot(shotParam); const mm = { cover: [838, 300], nook: [800, 472], lamp: [880, 332], end: [640, 362] }[shotParam] || [838, 300]; mouseX = mm[0]; mouseY = mm[1]; }
 else say(state, "Bram", bramGreeting(state));
 canvas.addEventListener("mousemove", e => {
   const r = canvas.getBoundingClientRect();

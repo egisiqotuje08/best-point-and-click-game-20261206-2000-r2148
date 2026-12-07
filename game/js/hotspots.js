@@ -35,7 +35,7 @@ function drawVerbPills(ctx, state, hoverId) {
     ctx.font = "bold 20px sans-serif";
     const w = ctx.measureText(h.verb).width + 30;
     const x = h.x - w / 2, y = h.y - 20;
-    ctx.fillStyle = "rgba(10,16,36,0.72)";
+    ctx.fillStyle = "rgba(10,16,36,0.92)";
     ctx.beginPath(); ctx.roundRect(x, y, w, 40, 20); ctx.fill();
     ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = "#ffe9a8";

@@ -31,7 +31,7 @@ function setupShot(name) {
   } else if (name === "end-button") {
     state.route = "button"; state.hasKey = true; state.coursePlotted = true;
     state.tideRead = true; state.reefMarked = true; state.lampLit = true;
-    state.ending = "safe"; state.scene = "end";
+    state.ending = "safe"; state.scene = "end"; state.lampChoice = "wick";
     say(state, "Bram", "Her medal flashes in the beam — the reef is marked twice over. Safe water, cat.");
   } else if (name === "lamp") {
     state.route = "fish"; state.hasKey = true; state.doorOpen = true; state.scene = "lamp";
@@ -49,7 +49,7 @@ function setupShot(name) {
   } else if (name === "end") {
     state.route = "fish"; state.hasKey = true; state.coursePlotted = true;
     state.tideRead = true; state.reefMarked = true; state.lampLit = true;
-    state.ending = "safe"; state.scene = "end";
+    state.ending = "safe"; state.scene = "end"; state.lampChoice = "oil";
     say(state, "Bram", "She escorts the beam, fishbone and all. Safe water, cat.");
   }
   if (state.dialogue) state.dialogue.t = 999;

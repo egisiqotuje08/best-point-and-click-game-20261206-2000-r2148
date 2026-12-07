@@ -50,5 +50,13 @@ function paintEndingScene(ctx, state) {
   brushStrokes(ctx, 0, 430, 1280, 150, ["#2c5a9e", "#7fa8d8"], 110, 79, 60);
   fogBand(ctx, 1280, 396, 60, 0.14);
   foregroundPosts(ctx, 1280, 720);
+  ctx.fillStyle = "rgba(8,12,28,0.88)"; ctx.fillRect(880, 120, 360, 118);
+  ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2; ctx.strokeRect(880, 120, 360, 118);
+  ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("Bram remembers:", 896, 150);
+  ctx.font = "19px sans-serif"; ctx.fillStyle = "#f4ecd2";
+  ctx.fillText("• you " + (state.route === "fish" ? "fed the gull" : "traded with the gull"), 896, 180);
+  ctx.fillText("• lamp: " + (state.lampChoice === "wick" ? "bright wick" : "steady oil"), 896, 206);
+  ctx.fillText("• " + (state.tideRead && state.reefMarked ? "tide read, reef marked" : "sailed on hope"), 896, 232);
   paintVignette(ctx, 1280, 720);
 }

@@ -1,4 +1,7 @@
-// scene.js — one entry point that paints whichever scene the state is in
+// scene.js — architecture map: main.js owns input+loop; hotspots.js maps clicks to verbs;
+// puzzles.js owns state transitions (routes, deductions, endings); npc-memory.js owns Bram's
+// reactions to those transitions; scene-*.js only paint state; dialogue/inventory/keeper-notes
+// only render state. Flow: harbor -> nook (route choice) -> lamp (sight/plot/deduce) -> end.
 "use strict";
 function drawScene(ctx, state) {
   if (state.scene === "nook") paintNookScene(ctx, state);

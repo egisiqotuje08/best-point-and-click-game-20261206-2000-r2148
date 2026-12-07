@@ -6,14 +6,14 @@ function nookProps(ctx, state) {
   ctx.fillStyle = "#e8e2d2"; ctx.fillRect(120, 180, 190, 140);
   ctx.strokeStyle = "#8a6d14"; ctx.lineWidth = 3; ctx.strokeRect(120, 180, 190, 140);
   ctx.fillStyle = "#16264d"; ctx.fillRect(130, 190, 170, 120);
-  drawCatConstellation(ctx, 215, 248, 0.62);
-  ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 17px sans-serif"; ctx.textAlign = "center";
-  ctx.fillText("the paw points down", 215, 306);
+  drawCatConstellation(ctx, 215, 242, 0.66);
+  ctx.fillStyle = "rgba(255,233,168,0.9)";
+  ctx.beginPath(); ctx.ellipse(215, 296, 11, 7, 0, 0, 7); ctx.fill();
+  [[203, 286], [215, 283], [227, 286]].forEach(p => { ctx.beginPath(); ctx.ellipse(p[0], p[1], 4.4, 3.2, 0, 0, 7); ctx.fill(); });
   ctx.fillStyle = "#e8e2d2"; ctx.fillRect(380, 200, 170, 120);
   ctx.strokeStyle = "#8a6d14"; ctx.strokeRect(380, 200, 170, 120);
   ctx.strokeStyle = "#3a6ea8"; ctx.lineWidth = 3;
   [0, 1, 2].forEach(i => { ctx.beginPath(); ctx.moveTo(404 + i * 34, 252); ctx.lineTo(420 + i * 34, 266); ctx.lineTo(404 + i * 34, 280); ctx.stroke(); });
-  ctx.fillStyle = "#22304f"; ctx.font = "bold 17px sans-serif"; ctx.fillText("tide arrows", 452, 232);
   ctx.fillStyle = "#f4ecd2"; ctx.beginPath(); ctx.arc(516, 226, 12, 0, 7); ctx.fill();
   if (state.tideRead) { ctx.fillStyle = "rgba(255,243,196,0.9)"; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(404 + i * 24, 292, 3, 0, 7); ctx.fill(); } }
   woodGrain(ctx, 640, 420, 260, 16, "#7a4a2b", 13);
@@ -21,27 +21,27 @@ function nookProps(ctx, state) {
 }
 function routeOilPuzzle(ctx, state) {
   if (state.route === "fish") {
-    ctx.fillStyle = "rgba(160,200,255,0.55)";
-    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(560 + i * 52, 540 - (i % 2) * 10, 9, 5.4, 0.3, 0, 7); ctx.fill(); }
-    ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 18px sans-serif"; ctx.textAlign = "left";
-    ctx.fillText("her pawprints lead under the bench", 520, 512);
-    drawItemIcon(ctx, "oil", 800, 486);
-    ctx.fillStyle = "#e8e2d2"; ctx.fillRect(776, 462, 48, 40);
-    ctx.strokeStyle = "#8a5a2b"; ctx.lineWidth = 2.4; ctx.strokeRect(776, 462, 48, 40);
+    ctx.fillStyle = "rgba(160,200,255,0.6)";
+    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(560 + i * 52, 540 - (i % 2) * 10, 10, 6, 0.3, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "#e8e2d2"; ctx.fillRect(772, 458, 56, 44);
+    ctx.strokeStyle = "#8a5a2b"; ctx.lineWidth = 2.6; ctx.strokeRect(772, 458, 56, 44);
+    ctx.save(); ctx.translate(800, 480); ctx.scale(1.9, 1.9); ctx.translate(-800, -480);
+    drawItemIcon(ctx, "oil", 800, 480); ctx.restore();
   } else if (state.route === "button") {
     ctx.fillStyle = "#6b4423"; ctx.fillRect(720, 380, 180, 60);
     ctx.strokeStyle = "#3a2412"; ctx.lineWidth = 3; ctx.strokeRect(720, 380, 180, 60);
-    ctx.fillStyle = "#c9a227"; ctx.beginPath(); ctx.arc(810, 410, 6, 0, 7); ctx.fill();
-    ctx.fillStyle = "#fff3c4"; ctx.beginPath(); ctx.arc(818, 402, 3.4, 0, 7); ctx.fill();
-    ctx.strokeStyle = "rgba(255,243,196,0.8)"; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.moveTo(818, 402); ctx.lineTo(846, 380); ctx.stroke();
-    ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 18px sans-serif"; ctx.textAlign = "left";
-    ctx.fillText("her medal glints in the drawer", 700, 368);
-    drawItemIcon(ctx, "oil", 860, 486);
+    ctx.fillStyle = "#c9a227"; ctx.beginPath(); ctx.arc(810, 410, 7, 0, 7); ctx.fill();
+    ctx.fillStyle = "#fff3c4"; ctx.beginPath(); ctx.arc(820, 400, 4, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(255,243,196,0.85)"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(820, 400); ctx.lineTo(850, 376); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(820, 400); ctx.lineTo(796, 380); ctx.stroke();
+    ctx.save(); ctx.translate(862, 482); ctx.scale(1.9, 1.9); ctx.translate(-862, -482);
+    drawItemIcon(ctx, "oil", 862, 482); ctx.restore();
   }
-  ctx.fillStyle = "#d8cfb8"; ctx.fillRect(300, 470, 60, 14);
-  ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 17px sans-serif"; ctx.textAlign = "left";
-  ctx.fillText("spare wick", 286, 462);
+  ctx.fillStyle = "#4a2c18"; ctx.fillRect(282, 466, 76, 10);
+  ctx.save(); ctx.translate(320, 452); ctx.scale(2.2, 2.2); ctx.translate(-320, -452);
+  drawItemIcon(ctx, "wick", 320, 452); ctx.restore();
+  lightPool(ctx, 320, 452, 46, "rgba(255,220,140,0.22)");
 }
 function paintNookScene(ctx, state) {
   woodGrain(ctx, 0, 0, 1280, 720, "#6e4526", 17);
@@ -66,8 +66,8 @@ function paintNookScene(ctx, state) {
   nookProps(ctx, state);
   routeOilPuzzle(ctx, state);
   drawKeeperNotes(ctx, state, 60, 380);
-  drawBram(ctx, 470, 560, 1.82, { routeTag: bramRemembers(state), raisesLantern: state.bramRaisesLantern });
-  drawNori(ctx, state.catX, state.catY, 2.32, { stride: state.stride || 0 });
+  drawBram(ctx, 470, 560, 1.95, { raisesLantern: state.bramRaisesLantern, holdsOilCan: state.lampChoice === "oil" });
+  drawNori(ctx, state.catX, state.catY, 2.5, { stride: state.stride || 0, holdsWickTool: state.heldItem === "wick" });
   brushStrokes(ctx, 0, 0, 1280, 560, ["#8a5a30", "#4a2c18", "#b87a40", "#d89a58"], 280, 71, 40);
   dustMotes(ctx, 1280, 560, 103); ditherOverlay(ctx, 1280, 720, 107);
   atmosphericWash(ctx, 1280, 720, 1115, 235);

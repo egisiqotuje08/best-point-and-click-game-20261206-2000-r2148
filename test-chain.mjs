@@ -46,8 +46,29 @@ s = S(); sandbox.feedGullForKey(s); ok(!s.hasKey, "feed without fish blocked");
 sandbox.openLampDoor(s); ok(s.scene === "harbor", "locked door blocked");
 // hotspots: exactly 3 verbs per scene
 ["harbor", "nook", "lamp", "end"].forEach(sc => { s = S(); s.scene = sc; ok(sandbox.hotspotsForScene(s).length === 3, "3 verbs " + sc); });
-// notes capped at 3 rows
-s = S(); s.route = "fish"; s.reefMarked = true; ok(sandbox.keeperNotesFor(s).length === 3, "notes 3 rows");
+// notes capped at 2 rows (r18 compact notes)
+s = S(); s.route = "fish"; s.reefMarked = true; ok(sandbox.keeperNotesFor(s).length === 2, "notes 2 rows");
+// r18 route divergence: oil vs wick beams differ; paw-shadow trim needs the nook clue
+s = S(); sandbox.readLogbook(s); sandbox.takeButton(s); sandbox.tradeButtonForKey(s); sandbox.openLampDoor(s);
+ok(s.seenPawClue === true, "nook visit sees paw clue");
+sandbox.takeOilCan(s); ok(sandbox.beamStateFor(s) === "steady", "oil beam steady");
+s = S(); sandbox.readLogbook(s); sandbox.takeButton(s); sandbox.tradeButtonForKey(s); sandbox.openLampDoor(s); sandbox.takeSpareWick(s);
+ok(s.inventory.includes("wick") && sandbox.beamStateFor(s) === "flicker", "wick beam flicker");
+sandbox.enterLampRoom(s); sandbox.lookThroughTelescope(s); sandbox.plotShipsCourse(s);
+sandbox.runHotspot(s, "lamp"); ok(s.pawShadowTrimmed && sandbox.beamStateFor(s) === "flicker-trimmed" && s.scene === "lamp", "paw-shadow trim before light");
+sandbox.readTideChart(s); sandbox.markReefFromStars(s); sandbox.runHotspot(s, "lamp");
+ok(s.ending === "safe" && s.scene === "end", "trimmed wick lights safe");
+s = S(); s.scene = "lamp"; s.lampChoice = "wick"; s.hasOil = true;
+sandbox.trimWickByPawShadow(s); ok(!s.pawShadowTrimmed, "trim locked without nook clue");
+s = S(); s.scene = "lamp"; s.lampChoice = "oil"; sandbox.trimWickByPawShadow(s); ok(!s.pawShadowTrimmed, "trim refused on oil route");
+// r18 bottom band: verb bar carries exactly 3 verbs, hit-testable
+["harbor", "nook", "lamp", "end"].forEach(sc => { s = S(); s.scene = sc; ok(sandbox.verbBarRects(s).length === 3, "verb bar 3 " + sc); });
+s = S(); const vb = sandbox.verbBarRects(s)[0]; ok(sandbox.verbBarHit(s, vb.x + 5, vb.y + 5).id === vb.id, "verb bar hit");
+// r18 scenes render both lamp choices without throwing
+s = S(); s.scene = "lamp"; s.route = "button"; s.lampChoice = "wick"; s.pawShadowTrimmed = true; s.heldItem = "wick"; sandbox.drawScene(ctx2d, s);
+s = S(); s.scene = "end"; s.route = "fish"; s.lampChoice = "oil"; s.ending = "safe"; sandbox.drawScene(ctx2d, s);
+s = S(); s.scene = "end"; s.route = "button"; s.lampChoice = "wick"; s.ending = "safe"; sandbox.drawScene(ctx2d, s);
+ok(true, "r18 divergence renders mock");
 // audio gain cap
 ok(runInContext("AUDIO_GAIN_CAP", sandbox) <= 0.12, "audio gain capped");
 // scenes render without throwing (mock ctx)

@@ -105,10 +105,10 @@ function paintHarborScene(ctx, state) {
   castShadow(ctx, 300, 562, 120); castShadow(ctx, 838, 566, 70); castShadow(ctx, 1026, 562, 160);
   harborProps(ctx); bucketAndBench(ctx, state);
   ctx.fillStyle = "#2b3350"; ctx.fillRect(834, 360, 8, 90);
-  drawGull(ctx, 838, 362, 1.95, { holdsKey: !state.hasKey, wearsButton: state.route === "button" });
+  drawGull(ctx, 838, 362, 2.05, { holdsKey: !state.hasKey, wearsButton: state.route === "button" });
   brassKeyOnDock(ctx, state);
-  drawBram(ctx, 300, 560, 1.98, { routeTag: bramRemembers(state), raisesLantern: state.bramRaisesLantern });
-  drawNori(ctx, state.catX, state.catY, 2.5, { stride: state.stride || 0, holdsFish: state.arrivalFish });
+  drawBram(ctx, 300, 560, 2.1, { raisesLantern: state.bramRaisesLantern });
+  drawNori(ctx, state.catX, state.catY, 2.65, { stride: state.stride || 0, holdsFish: state.arrivalFish });
   if (state.arrivalFish) {
     ctx.strokeStyle = "rgba(255,220,140,0.8)"; ctx.setLineDash([6, 6]); ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.moveTo(state.catX + 40, state.catY - 60); ctx.quadraticCurveTo(640, 380, 820, 340); ctx.stroke(); ctx.setLineDash([]);

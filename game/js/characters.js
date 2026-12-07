@@ -86,6 +86,12 @@ function drawNori(ctx, x, y, s, opts) {
     [38, 44, 50].forEach(fx => { ctx.beginPath(); ctx.arc(fx, -18, 3.4, 0.4, 2.7); ctx.stroke(); });
     ctx.fillStyle = "#22304f"; ctx.beginPath(); ctx.arc(52, -20, 1.3, 0, 7); ctx.fill();
   }
+  if (o.holdsWickTool) {
+    ctx.strokeStyle = "#d8cfb8"; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(34, -5, 6, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(34, -5, 2.9, 0, 7); ctx.stroke();
+    ctx.strokeStyle = "#8a6d14"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(39, -9); ctx.lineTo(48, 0); ctx.stroke();
+    ctx.fillStyle = "#f6c84e"; ctx.beginPath(); ctx.arc(48.5, 0.5, 1.9, 0, 7); ctx.fill();
+  }
   ctx.restore();
 }
 function drawBram(ctx, x, y, s, opts) {
@@ -157,7 +163,7 @@ function drawBram(ctx, x, y, s, opts) {
   ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(5.7, -66.8, 0.7, 0, 7); ctx.fill();
   ctx.strokeStyle = "rgba(90,50,20,0.8)"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(1.5, -69.5); ctx.quadraticCurveTo(5, -70.5, 8.5, -69.5); ctx.stroke();
   ctx.fillStyle = "rgba(200,110,70,0.5)"; ctx.beginPath(); ctx.ellipse(9, -61.5, 2.6, 1.8, 0, 0, 7); ctx.fill();
-  if (o.routeTag) { ctx.font = "bold 12.5px sans-serif"; const tw = ctx.measureText(o.routeTag).width + 20; paperPanel(ctx, -tw / 2, -124, tw, 24, 341); ctx.fillStyle = "#3a2c10"; ctx.textAlign = "center"; ctx.fillText(o.routeTag, 0, -108.5); }
+  if (o.holdsOilCan) { ctx.fillStyle = "#8a5a2b"; ctx.fillRect(-27, -34, 11, 17); ctx.fillStyle = "#f2c14e"; ctx.fillRect(-23.5, -37.5, 4, 4); ctx.strokeStyle = "#5a4410"; ctx.lineWidth = 1.2; ctx.strokeRect(-27, -34, 11, 17); }
   ctx.restore();
 }
 function drawGull(ctx, x, y, s, opts) {

@@ -9,7 +9,7 @@ function setupShot(name) {
     state.inventory = ["lantern", "button"]; state.heldItem = "button";
     state.catX = 500; state.catY = 560; state.stride = 1; state.frozen = true;
     state.target = { walkX: 790, walkY: 560 };
-    say(state, "Bram", "Evening, cat. The gull has my key — she trades in shine. That brass button of yours would do nicely.");
+    say(state, "Bram", "Evening, cat. The gull has my key — she trades in shine.");
   } else if (name === "arrival") {
     state.inventory = ["lantern", "rag"]; state.arrivalFish = true;
     state.catX = 760; state.catY = 560; state.stride = 1;
@@ -21,42 +21,45 @@ function setupShot(name) {
     state.inventory = ["lantern", "rag", "key"];
     state.bramHeard = { "route-fish": true }; bramReact(state, "route-fish");
     state.catX = 620; state.catY = 560; state.stride = 1;
-    say(state, "Bram", "Her pawprints end under the bench — oil's there. Or take the spare wick and burn brighter. Choose like you mean it.");
+    say(state, "Bram", "Her pawprints end under the bench. Oil, or the bright wick — choose.");
   } else if (name === "nook-button") {
-    state.route = "button"; state.hasKey = true; state.doorOpen = true; state.scene = "nook";
+    state.route = "button"; state.hasKey = true; state.doorOpen = true; state.scene = "nook"; state.seenPawClue = true;
     state.inventory = ["lantern", "key"];
     state.bramHeard = { "route-button": true }; bramReact(state, "route-button");
     state.catX = 620; state.catY = 560; state.stride = 1;
-    say(state, "Bram", "Her medal glints in the drawer — oil's beside it. Or take the spare wick and burn brighter. Choose like you mean it.");
+    say(state, "Bram", "Her medal glints in the drawer. Oil, or the bright wick — choose.");
   } else if (name === "end-button") {
     state.route = "button"; state.hasKey = true; state.coursePlotted = true;
     state.tideRead = true; state.reefMarked = true; state.lampLit = true;
     state.ending = "safe"; state.scene = "end"; state.lampChoice = "wick";
-    say(state, "Bram", "Her medal flashes in the beam — the reef is marked twice over. Safe water, cat.");
+    state.seenPawClue = true; state.pawShadowTrimmed = true;
+    state.inventory = ["lantern", "key", "wick"]; state.heldItem = "wick";
+    say(state, "Bram", "Her medal flashes in the beam. Safe water, cat.");
   } else if (name === "lamp") {
-    state.route = "fish"; state.hasKey = true; state.doorOpen = true; state.scene = "lamp";
-    state.inventory = ["lantern", "rag", "key", "oil"]; state.heldItem = "oil";
+    state.route = "fish"; state.hasKey = true; state.doorOpen = true; state.scene = "lamp"; state.seenPawClue = true;
+    state.inventory = ["lantern", "rag", "key", "oil"]; state.heldItem = "oil"; state.lampChoice = "oil";
     state.sawShip = true; state.coursePlotted = true; state.tideRead = true; state.reefMarked = true;
     state.bramHeard = { telescope: true }; bramReact(state, "route-fish");
     state.catX = 660; state.catY = 560;
-    say(state, "Bram", "Sighted, plotted, tide read, reef marked. Light her, cat.");
+    say(state, "Bram", "Sighted, plotted, reef marked. Light her steady, cat.");
   } else if (name === "lamp-button") {
-    state.route = "button"; state.hasKey = true; state.doorOpen = true; state.scene = "lamp";
-    state.inventory = ["lantern", "rag", "key", "oil"]; state.heldItem = "oil";
+    state.route = "button"; state.hasKey = true; state.doorOpen = true; state.scene = "lamp"; state.seenPawClue = true;
+    state.inventory = ["lantern", "rag", "key", "wick"]; state.heldItem = "wick"; state.lampChoice = "wick"; state.pawShadowTrimmed = true;
     state.sawShip = true; state.coursePlotted = true; state.tideRead = true; state.reefMarked = true;
     state.catX = 700; state.catY = 560;
-    say(state, "Bram", "Her medal glints on the reef. Light her, cat.");
+    say(state, "Bram", "Medal glints, wick paw-trimmed. Light her, cat.");
   } else if (name === "end") {
     state.route = "fish"; state.hasKey = true; state.coursePlotted = true;
     state.tideRead = true; state.reefMarked = true; state.lampLit = true;
     state.ending = "safe"; state.scene = "end"; state.lampChoice = "oil";
+    state.inventory = ["lantern", "key", "oil"]; state.heldItem = "oil";
     say(state, "Bram", "She escorts the beam, fishbone and all. Safe water, cat.");
   }
   if (state.dialogue) state.dialogue.t = 999;
   if (shotParam) state.frozen = true;
 }
 const shotParam = new URLSearchParams(location.search).get("shot");
-if (shotParam) { setupShot(shotParam); const mm = { cover: [262, 300], nook: [800, 472], lamp: [880, 332], "lamp-button": [880, 332], "nook-button": [800, 472], "end-button": [640, 362], end: [640, 362] }[shotParam] || [838, 300]; mouseX = mm[0]; mouseY = mm[1]; }
+if (shotParam) { setupShot(shotParam); const mm = { cover: [838, 292], nook: [800, 472], lamp: [700, 242], "lamp-button": [700, 242], "nook-button": [800, 472], "end-button": [640, 362], end: [640, 362] }[shotParam] || [838, 300]; mouseX = mm[0]; mouseY = mm[1]; }
 else say(state, "Bram", bramGreeting(state));
 canvas.addEventListener("mousemove", e => {
   const r = canvas.getBoundingClientRect();
@@ -65,7 +68,7 @@ canvas.addEventListener("mousemove", e => {
 canvas.addEventListener("click", e => {
   const r = canvas.getBoundingClientRect();
   const mx = (e.clientX - r.left) * (1280 / r.width), my = (e.clientY - r.top) * (720 / r.height);
-  const h = hotspotsForScene(state).find(hs => Math.abs(mx - hs.x) < 110 && Math.abs(my - hs.y) < 46);
+  const h = verbBarHit(state, mx, my) || hotspotsForScene(state).find(hs => Math.abs(mx - hs.x) < 110 && Math.abs(my - hs.y) < 46);
   if (h) { state.target = h; cueWalk(); }
   else state.target = { walkX: Math.max(80, Math.min(1200, mx)), walkY: 560 };
 });

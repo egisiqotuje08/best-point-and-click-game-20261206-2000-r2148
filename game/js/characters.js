@@ -26,6 +26,10 @@ function drawNori(ctx, x, y, s, opts) {
   ctx.fillStyle = "#f6c9a0"; ctx.beginPath(); ctx.arc(38, -28, 7, 0, 7); ctx.fill();
   ctx.fillStyle = "#22304f"; ctx.beginPath(); ctx.arc(36, -36, 2.6, 0, 7); ctx.fill();
   ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(37, -37, 0.9, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(255,226,170,0.65)"; ctx.lineWidth = 1.8;
+  for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-20 + i * 7, -34); ctx.quadraticCurveTo(-16 + i * 7, -27, -12 + i * 7, -21); ctx.stroke(); }
+  ctx.strokeStyle = "rgba(140,70,16,0.6)";
+  for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(16 + i * 5, -44); ctx.lineTo(19 + i * 5, -38); ctx.stroke(); }
   ctx.fillStyle = "#f2c14e"; ctx.beginPath(); ctx.arc(26, -20, 4.4, 0, 7); ctx.fill();
   ctx.strokeStyle = "#e8913a"; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(-16, -6); ctx.lineTo(-18 + stride * 6, 0); ctx.stroke();
@@ -59,6 +63,8 @@ function drawBram(ctx, x, y, s, opts) {
   ctx.fillStyle = "#f2c14e"; ctx.fillRect(21, armY - 4, 11, 14);
   ctx.fillStyle = "#ffe9a8"; ctx.fillRect(24, armY - 1, 5, 8);
   lightPool(ctx, 26, armY + 3, 46, "rgba(255,205,100,0.45)");
+  ctx.strokeStyle = "rgba(255,240,200,0.35)"; ctx.lineWidth = 1.4;
+  for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-11, -46 + i * 9); ctx.lineTo(11, -48 + i * 9); ctx.stroke(); }
   ctx.fillStyle = "#22304f"; ctx.beginPath(); ctx.arc(5, -66, 1.8, 0, 7); ctx.fill();
   if (o.routeTag) { ctx.fillStyle = "rgba(10,16,36,0.82)"; ctx.fillRect(-52, -122, 104, 22); ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center"; ctx.fillText(o.routeTag, 0, -107); }
   ctx.restore();
@@ -80,6 +86,8 @@ function drawGull(ctx, x, y, s, opts) {
   [-8, -14].forEach(ty => { ctx.beginPath(); ctx.moveTo(-22, -14); ctx.lineTo(-34, ty); ctx.stroke(); });
   ctx.strokeStyle = "#f4f6fa"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, -33); ctx.lineTo(16, -40); ctx.stroke();
   ctx.fillStyle = "#22304f"; ctx.beginPath(); ctx.arc(24, -26, 1.8, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(110,130,165,0.7)"; ctx.lineWidth = 1.8;
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(-6 + i * 8, -18, 5, 0.2, 2.6); ctx.stroke(); }
   if (o.holdsKey) { ctx.strokeStyle = "#c9a227"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(40, -14, 4, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(43, -11); ctx.lineTo(50, -5); ctx.stroke(); }
   if (o.wearsButton) { ctx.fillStyle = "#c9a227"; ctx.beginPath(); ctx.arc(8, -16, 5.4, 0, 7); ctx.fill(); ctx.fillStyle = "#8a6d14"; ctx.beginPath(); ctx.arc(8, -16, 2, 0, 7); ctx.fill(); }
   if (o.carriesFishbone) { ctx.strokeStyle = "#e8e2d2"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(38, -16); ctx.lineTo(52, -12); ctx.stroke(); [-3, 0, 3].forEach(dy => { ctx.beginPath(); ctx.moveTo(45, -14); ctx.lineTo(49, -14 + dy); ctx.stroke(); }); }

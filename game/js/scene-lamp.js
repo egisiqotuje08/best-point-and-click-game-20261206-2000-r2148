@@ -65,7 +65,8 @@ function windowWithBram(ctx, state, x, y) {
   ctx.fillStyle = "#ffd76a"; ctx.fillRect(148, 82, 6, 10);
   ctx.restore();
   if (state.route === "button") {
-    drawGull(ctx, x + 150, y + 128, 0.95, { wearsButton: true });
+    drawGull(ctx, x + 150, y + 132, 1.25, { wearsButton: true });
+    ctx.fillStyle = "#ffe9a8"; ctx.font = "bold 17px sans-serif"; ctx.textAlign = "center"; ctx.fillText("her button medal", x + 150, y + 158);
     ctx.fillStyle = "#fff3c4"; ctx.beginPath(); ctx.arc(x + 158, y + 112, 3.4, 0, 7); ctx.fill();
     ctx.strokeStyle = "rgba(255,243,196,0.8)"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(x + 158, y + 112); ctx.lineTo(x + 176, y + 94); ctx.stroke();

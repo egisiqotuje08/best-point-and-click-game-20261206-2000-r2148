@@ -56,6 +56,8 @@ function paintHarborScene(ctx, state) {
   ctx.fillStyle = "#f2c14e"; ctx.beginPath(); ctx.arc(1040, 518, 4, 0, 7); ctx.fill();
   cottage(ctx, 60, 560);
   lanternPost(ctx, 520, 560); lanternPost(ctx, 880, 560);
+  lightCone(ctx, 520, 432, 128, 54); lightCone(ctx, 880, 432, 128, 54);
+  castShadow(ctx, 300, 562, 120); castShadow(ctx, 838, 566, 70); castShadow(ctx, 1026, 562, 160);
   harborProps(ctx); bucketAndBench(ctx, state);
   ctx.fillStyle = "#2b3350"; ctx.fillRect(834, 360, 8, 90);
   drawGull(ctx, 838, 362, 1.7, { holdsKey: !state.hasKey, wearsButton: state.route === "button" });
@@ -75,9 +77,10 @@ function paintHarborScene(ctx, state) {
     ctx.fillStyle = "rgba(246,234,210,0.5)";
     for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.ellipse(state.catX - i * 26, state.catY + 4, 6, 3.4, 0, 0, 7); ctx.fill(); }
   }
-  brushStrokes(ctx, 0, 0, 1280, 430, ["#3a5a9e", "#5a7ec2", "#22346b"], 130, 51, 70);
+  brushStrokes(ctx, 0, 0, 1280, 430, ["#3a5a9e", "#5a7ec2", "#22346b", "#7fa8d8"], 340, 51, 44);
   brushStrokes(ctx, 0, 430, 1280, 150, ["#2c5a9e", "#7fa8d8", "#16305e"], 120, 53, 60);
-  brushStrokes(ctx, 0, 540, 1280, 180, ["#8a5a30", "#3a2412", "#c98a4a"], 140, 57, 64);
+  brushStrokes(ctx, 0, 540, 1280, 180, ["#8a5a30", "#3a2412", "#c98a4a", "#e0aa6a"], 320, 57, 40);
+  dustMotes(ctx, 1280, 560, 83); ditherOverlay(ctx, 1280, 720, 89);
   fogBand(ctx, 1280, 396, 60, 0.16);
   distantShore(ctx, 1280, 436);
   foregroundPosts(ctx, 1280, 720);

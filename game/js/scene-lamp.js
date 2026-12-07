@@ -98,7 +98,8 @@ function paintLampRoomScene(ctx, state) {
   drawKeeperNotes(ctx, state, 60, 120);
   ctx.fillStyle = "#e8e2d2"; ctx.fillRect(120, 420, 150, 12);
   ctx.fillStyle = "#8a5a2b"; ctx.fillRect(136, 392, 20, 28); ctx.fillRect(176, 388, 24, 32); ctx.fillStyle = "#3a6ea8"; ctx.fillRect(216, 394, 18, 26);
-  brushStrokes(ctx, 0, 0, 1280, 560, ["#6a5f80", "#3a3248", "#8a7fa0"], 120, 61, 58);
+  brushStrokes(ctx, 0, 0, 1280, 560, ["#6a5f80", "#3a3248", "#8a7fa0", "#a89ec0"], 300, 61, 40);
+  dustMotes(ctx, 1280, 560, 97); ditherOverlay(ctx, 1280, 720, 101);
   brushStrokes(ctx, 0, 560, 1280, 160, ["#8a5a30", "#3a2412"], 90, 67, 56);
   routeFloorMarks(ctx, state);
   drawNori(ctx, state.catX, state.catY, 2.05, { stride: state.stride || 0 });

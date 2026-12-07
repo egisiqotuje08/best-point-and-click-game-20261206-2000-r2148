@@ -58,6 +58,7 @@ function paintNookScene(ctx, state) {
   drawKeeperNotes(ctx, state, 60, 380);
   drawBram(ctx, 470, 560, 1.6, { routeTag: bramRemembers(state), raisesLantern: state.bramRaisesLantern });
   drawNori(ctx, state.catX, state.catY, 2.0, { stride: state.stride || 0 });
-  brushStrokes(ctx, 0, 0, 1280, 560, ["#8a5a30", "#4a2c18", "#b87a40"], 110, 71, 60);
+  brushStrokes(ctx, 0, 0, 1280, 560, ["#8a5a30", "#4a2c18", "#b87a40", "#d89a58"], 280, 71, 40);
+  dustMotes(ctx, 1280, 560, 103); ditherOverlay(ctx, 1280, 720, 107);
   paintVignette(ctx, 1280, 720);
 }

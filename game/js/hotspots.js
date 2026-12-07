@@ -31,10 +31,10 @@ function hotspotsForScene(state) {
 }
 function drawVerbPills(ctx, state, hoverId) {
   hotspotsForScene(state).forEach(h => {
-    ctx.font = "bold 21px sans-serif";
+    ctx.font = "bold 20px sans-serif";
     const w = ctx.measureText(h.verb).width + 30;
     const x = h.x - w / 2, y = h.y - 20;
-    ctx.fillStyle = hoverId === h.id ? "#f2c14e" : "rgba(10,16,36,0.88)";
+    ctx.fillStyle = hoverId === h.id ? "#f2c14e" : "rgba(10,16,36,0.80)";
     ctx.beginPath(); ctx.roundRect(x, y, w, 40, 20); ctx.fill();
     ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = hoverId === h.id ? "#22304f" : "#ffe9a8";

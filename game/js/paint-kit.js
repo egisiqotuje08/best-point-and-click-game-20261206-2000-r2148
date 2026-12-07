@@ -120,6 +120,24 @@ function distantShore(ctx, w, y) {
   ctx.fillStyle = "rgba(255,214,106,0.8)";
   [[120, y - 14], [300, y - 8], [520, y - 12]].forEach(p => ctx.fillRect(p[0], p[1], 3.4, 3.4));
 }
+function castShadow(ctx, x, y, len) {
+  ctx.fillStyle = "rgba(4,6,16,0.35)";
+  ctx.beginPath(); ctx.ellipse(x - len / 2, y + 4, len / 2, 7, -0.06, 0, 7); ctx.fill();
+}
+function lightCone(ctx, x, y, len, spread) {
+  const g = ctx.createLinearGradient(x, y, x, y + len);
+  g.addColorStop(0, "rgba(255,214,106,0.28)"); g.addColorStop(1, "rgba(255,214,106,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - spread, y + len); ctx.lineTo(x + spread, y + len); ctx.closePath(); ctx.fill();
+}
+function dustMotes(ctx, w, h, seed) {
+  const rnd = seededRand(seed);
+  for (let i = 0; i < 46; i++) { ctx.fillStyle = "rgba(255,240,190," + (0.25 + rnd() * 0.5) + ")"; ctx.beginPath(); ctx.arc(rnd() * w, rnd() * h, 1.4 + rnd() * 1.8, 0, 7); ctx.fill(); }
+}
+function ditherOverlay(ctx, w, h, seed) {
+  const rnd = seededRand(seed);
+  for (let i = 0; i < 2600; i++) { ctx.fillStyle = rnd() > 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,10,0.06)"; ctx.fillRect(rnd() * w, rnd() * h, 2.2, 2.2); }
+}
 function drawLighthouse(ctx, x, baseY, lit) {
   const w = 92, h = 330;
   stoneSpeckle(ctx, x, baseY - h, w, h, "#e8e2d2", 9);
@@ -129,6 +147,11 @@ function drawLighthouse(ctx, x, baseY, lit) {
   cyl.addColorStop(0, "rgba(255,240,200,0.20)"); cyl.addColorStop(0.35, "rgba(255,240,200,0)"); cyl.addColorStop(1, "rgba(8,12,28,0.30)");
   ctx.fillStyle = cyl; ctx.fillRect(x, baseY - h, w, h);
   brushStrokes(ctx, x, baseY - h, w, h, ["#ffffff", "#b8c4dc", "#8a94b0"], 60, 41, 22);
+  ctx.strokeStyle = "rgba(40,44,60,0.35)"; ctx.lineWidth = 1.6;
+  for (let yy = baseY - h + 16; yy < baseY; yy += 16) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
+  for (let row = 0; row < 20; row++) { const off = (row % 2) * 14; for (let xx = x + off; xx < x + w; xx += 28) { ctx.beginPath(); ctx.moveTo(xx, baseY - h + row * 16); ctx.lineTo(xx, baseY - h + row * 16 + 16); ctx.stroke(); } }
+  ctx.fillStyle = "rgba(90,140,90,0.35)"; ctx.fillRect(x, baseY - 26, w, 26);
+  ctx.fillStyle = "#ffd76a"; ctx.fillRect(x + 36, baseY - 200, 20, 26); ctx.strokeStyle = "#2b3350"; ctx.strokeRect(x + 36, baseY - 200, 20, 26);
   ctx.fillStyle = "#2b3350"; ctx.fillRect(x - 8, baseY - h - 26, w + 16, 26);
   ctx.fillStyle = lit ? "#ffd76a" : "#3a4668"; ctx.fillRect(x + 18, baseY - h - 52, w - 36, 26);
   ctx.fillStyle = "#232b47"; ctx.beginPath(); ctx.moveTo(x + 6, baseY - h - 52); ctx.lineTo(x + w / 2, baseY - h - 84); ctx.lineTo(x + w - 6, baseY - h - 52); ctx.closePath(); ctx.fill();

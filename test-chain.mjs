@@ -54,5 +54,13 @@ ok(runInContext("AUDIO_GAIN_CAP", sandbox) <= 0.12, "audio gain capped");
 ["harbor", "nook", "lamp", "end"].forEach(sc => { s = S(); s.scene = sc; s.route = "fish"; sandbox.drawScene(ctx2d, s); });
 s = S(); s.scene = "lamp"; s.route = "button"; sandbox.drawScene(ctx2d, s);
 ok(true, "scenes render mock");
+// scene transitions + queued-hotspot (Space) path
+s = S(); sandbox.takeButton(s); sandbox.tradeButtonForKey(s); sandbox.openLampDoor(s);
+ok(s.scene === "nook", "transition harbor->nook");
+sandbox.takeOilCan(s); sandbox.enterLampRoom(s); ok(s.scene === "lamp", "transition nook->lamp");
+sandbox.lookThroughTelescope(s); sandbox.plotShipsCourse(s); sandbox.readTideChart(s); sandbox.markReefFromStars(s); sandbox.lightTheLamp(s);
+ok(s.scene === "end", "transition lamp->end");
+s = S(); s.target = sandbox.hotspotsForScene(s)[1]; sandbox.runHotspot(s, s.target.id);
+ok(!!s.dialogue, "queued hotspot fires like Space");
 console.log(pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

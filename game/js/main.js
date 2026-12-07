@@ -6,10 +6,10 @@ const state = createGameState();
 let mouseX = 640, mouseY = 300, lastT = performance.now();
 function setupShot(name) {
   if (name === "cover") {
-    state.inventory = ["lantern", "fish"]; state.heldItem = "fish";
+    state.inventory = ["lantern", "button"]; state.heldItem = "button";
     state.catX = 500; state.catY = 560; state.stride = 1; state.frozen = true;
     state.target = { walkX: 790, walkY: 560 };
-    say(state, "Bram", "Evening, cat. The gull has my key — she trades in shine. Fish or button, your call.");
+    say(state, "Bram", "Evening, cat. The gull has my key — she trades in shine. That brass button of yours would do nicely.");
   } else if (name === "arrival") {
     state.inventory = ["lantern", "rag"]; state.arrivalFish = true;
     state.catX = 760; state.catY = 560; state.stride = 1;
